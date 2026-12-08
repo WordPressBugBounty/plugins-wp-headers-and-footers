@@ -98,7 +98,7 @@
 .settings_page_wp-headers-and-footers .header-and-footer-setting {
   padding-right: 50px;
   padding-top: 48px;
-  width: calc(100% - 300px);
+  width: calc(100% - 330px);
 }
 .settings_page_wp-headers-and-footers
   .header-and-footer-setting
@@ -263,220 +263,11 @@
 	border-bottom-color: #000000;
 	color: #000000;
 }
-/* Side Bar Styling */
+/* Sidebar column. Panel styles live in sidebar.css. */
 .settings_page_wp-headers-and-footers .wpbr-sidebar {
   margin-top: 86px;
-  width: 250px;
+  width: 280px;
   padding-top: 0;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar {
-  padding: 0;
-  box-shadow: 0px 8px 20px rgba(72, 163, 214, 0.1);
-  border-radius: 3px;
-  border: 0;
-  margin-bottom: 56px;
-  min-width: 250px;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar .plugins_lists a {
-  position: relative;
-  padding: 0 0 0 44px;
-  width: auto;
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .plugins_lists
-  a::after {
-  content: "";
-  height: 32px;
-  width: 32px;
-  background-repeat: no-repeat;
-  background-size: 32px 32px;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar .plugins_lists a::after {
-  left: auto;
-  right: 0;
-}
-html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar .plugins_lists a {
-  padding: 0 44px 0 0;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar .plugins_lists li {
-  padding-left: 0;
-  margin-bottom: 24px;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar ul {
-  margin: 0;
-  padding: 26px 16px 18px 16px;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar ul li {
-  margin-bottom: 21px;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar ul li:last-child {
-  margin-bottom: 0;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar ul li a {
-  background-color: transparent;
-  padding: 0 0 0 44px;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 19px;
-  color: #2271b1;
-  display: inline-block;
-  border: none;
-  outline: none;
-}
-html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar ul li a {
-  padding: 0 44px 0 0;
-}
-html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar ul li a .dashicons {
-  left: auto;
-  right: 0;
-}
-.settings_page_wp-headers-and-footers
-  .wp-headers-and-footers
-  .wpbr-sidebar
-  .button:hover {
-  text-decoration: underline;
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .dashicons-twitter:before,
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .dashicons-facebook:before,
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .dashicons-wordpress:before {
-  content: "";
-  height: 32px;
-  width: 32px;
-  background-repeat: no-repeat;
-  background-size: 32px 32px;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .dashicons-twitter:before {
-  background-image: url("../img/social-twitter.svg");
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .dashicons-facebook:before {
-  background-image: url("../img/social-facebook.svg");
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .dashicons-wordpress:before {
-  background-image: url("../img/social-wordpress.svg");
-}
-.settings_page_wp-headers-and-footers
-  .wp-headers-and-footers
-  .wpbr-sidebar
-  li
-  .dashicons {
-  height: 32px;
-  width: 32px;
-  background-repeat: no-repeat;
-  position: absolute;
-  left: 0;
-  margin-top: 0;
-  top: -4px;
-}
-.settings_page_wp-headers-and-footers
-  .wp-headers-and-footers
-  .wpbr-sidebar
-  .dashicons {
-  position: absolute;
-  left: 16px;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar h2 {
-  background-color: #1380d9;
-  padding: 17px 10px 17px 44px;
-  font-size: 16px;
-  line-height: 19.2px;
-  font-weight: 600;
-  color: #ffffff;
-  border-radius: 3px 3px 10px 10px;
-  border-bottom: 0;
-}
-html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar h2 {
-  padding: 17px 44px 17px 10px;
-}
-html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar h2 .dashicons {
-  left: auto;
-  right: 16px;
-}
-.settings_page_wp-headers-and-footers
-  .wp-headers-and-footers
-  .wpbr-sidebar
-  h2
-  .dashicons {
-  top: 13px;
-  left: 17px;
-}
-.settings_page_wp-headers-and-footers .sidebar .dashicons-share::before,
-.settings_page_wp-headers-and-footers .sidebar .dashicons-share-alt:before {
-  content: "";
-  height: 20px;
-  width: 20px;
-  background-repeat: no-repeat;
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  background-image: url("../img/icons.png");
-}
-.settings_page_wp-headers-and-footers .sidebar .dashicons-share::before {
-  background-position: -23px 0;
-}
-
-.settings_page_wp-headers-and-footers .sidebar .dashicons-share-alt:before {
-  background-position: 0 0;
-}
-.settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar .plugins_lists {
-  padding: 15px 15px 10px 15px;
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .plugins_lists
-  a.hnf-plugin-loginpress::after {
-  background-image: url("../img/loginpress_icon.svg");
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .plugins_lists
-  a.hnf-plugin-analytify::after {
-  background-image: url("../img/analytify_icon.svg");
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .plugins_lists
-  a.hnf-plugin-ssb::after {
-  background-image: url("../img/ssb_icon.svg");
-}
-.settings_page_wp-headers-and-footers
-  .wpbr-sidebar
-  .sidebar
-  .plugins_lists
-  a.hnf-plugin-ucmm::after {
-  background-image: url("../img/ucmm_icon.svg");
 }
 
 /* Settings Page Styling */
@@ -588,6 +379,15 @@ html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar h2 
   .settings_page_wp-headers-and-footers .wp-headers-and-footers {
     padding: 16px 40px;
   }
+  .settings_page_wp-headers-and-footers .header-and-footer-setting {
+    padding-right: 0;
+    width: 100%;
+  }
+  .settings_page_wp-headers-and-footers .wpbr-sidebar {
+    float: left;
+    margin-top: 40px;
+    width: 100%;
+  }
 }
 
 @media screen and (max-width: 782px) {
@@ -598,20 +398,7 @@ html[dir="rtl"] .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar h2 
     padding: 16px 20px;
   }
   .settings_page_wp-headers-and-footers .header-and-footer-setting {
-    padding-right: 0;
     padding-top: 25px;
-    width: 100%;
-  }
-  .wp-headers-and-footers .wpbr-sidebar {
-    padding-top: 0px;
-    width: 100%;
-    box-sizing: border-box;
-    float: left;
-    margin-top: 40px;
-  }
-  .settings_page_wp-headers-and-footers .wpbr-sidebar .sidebar {
-    width: 100%;
-    margin-bottom: 40px;
   }
   .settings_page_wp-headers-and-footers
     .header-and-footer-setting

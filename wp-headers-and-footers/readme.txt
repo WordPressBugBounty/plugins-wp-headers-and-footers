@@ -5,8 +5,8 @@ Author URI: https://wpbrigade.com/?utm_source=wphf-org&utm_medium=author-url-lin
 Tags: header, footer, Google Analytics, custom css, Facebook Pixel
 Requires at least: 5.0
 Requires PHP: 7.0
-Tested up to: 7.1
-Stable tag: 3.2.0
+Tested up to: 7.2
+Stable tag: 3.2.1
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -75,8 +75,11 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 1. Add Body Scripts in Settings Panel.
 1. Add Footer Scripts in Settings Panel.
 
-
 == Changelog ==
+
+= 3.2.1 – 2026-12-08 =
+* New: Redesigned settings sidebar with Analytify MCP, recommended plugins, newsletter and share links.
+* Compatibility: Compatible with WordPress 7.2.
 
 = 3.2.0 – 2026-10-19 =
 * Bugfix: Saved scripts no longer lose backslashes on the frontend (fixes regexes, escaped quotes and JSON-LD).
@@ -200,6 +203,9 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.2.1 =
+* New settings sidebar and WordPress 7.2 compatibility. Update recommended.
 
 = 3.2.0 =
 * Refreshed admin UI, and security hardening. Update recommended.

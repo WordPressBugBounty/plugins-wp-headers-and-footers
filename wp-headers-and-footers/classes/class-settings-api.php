@@ -626,59 +626,11 @@ if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 					</div>
 				<?php } ?>
 			</div>
-			<div class="wpbr-sidebar">
-				<div class="sidebar postbox">
-					<h2> <span class="dashicons dashicons-share"></span> <?php esc_html_e( 'Spread the Word', 'wp-headers-and-footers' ); ?></h2>
-						<ul>
-							<li>
-								<a href="https://twitter.com/share?text=This is Best header and footer code JS and CSS insert plugin without touching theme files;url=https://wordpress.org/plugins/wp-headers-and-footers/" data-count="none" class="button twitter" target="_blank" title="<?php esc_html_e( 'Post to Twitter Now', 'wp-headers-and-footers' ); ?>">
-									<?php esc_html_e( 'Share on X/Twitter', 'wp-headers-and-footers' ); ?>
-									<span class="dashicons dashicons-twitter"></span>
-								</a>
-							</li>
-							<li>
-								<a href="https://www.facebook.com/sharer/sharer.php?u=https://wordpress.org/plugins/wp-headers-and-footers/" class="button facebook" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin', 'wp-headers-and-footers' ); ?>">
-									<?php esc_html_e( 'Share on Facebook', 'wp-headers-and-footers' ); ?>
-									<span class="dashicons dashicons-facebook"></span>
-								</a>
-							</li>
-							<li>
-								<a href="https://wordpress.org/support/plugin/wp-headers-and-footers/reviews/#new-post" class="button wordpress" target="_blank" title="Rate on WordPress.org">
-									<?php esc_html_e( 'Rate on WordPress.org', 'wp-headers-and-footers' ); ?>
-									<span class="dashicons dashicons-wordpress"></span>
-								</a>
-							</li>
-						</ul>
-				</div>
-				<div class="sidebar postbox">
-					<h2><span class="dashicons dashicons-share-alt"> </span><?php esc_html_e( 'Recommended Plugins', 'wp-headers-and-footers' ); ?></h2>
-					<ul class="plugins_lists">
-						<li>
-							<a class="hnf-plugin-loginpress" href="https://loginpress.pro/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" data-count="none" target="_blank" title="<?php esc_html_e( 'Customize your login screen', 'wp-headers-and-footers' ); ?>">
-								<?php esc_html_e( 'LoginPress: Login Page Customizer', 'wp-headers-and-footers' ); ?>
-							</a>
-						</li>
-
-						<li>
-							<a class="hnf-plugin-analytify" href="https://analytify.io/ref/73/?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Share with your facebook friends about this awesome plugin.', 'wp-headers-and-footers' ); ?>">
-								<?php esc_html_e( 'Analytify: Google Analytics for WordPress ', 'wp-headers-and-footers' ); ?>
-							</a>
-						</li>
-
-						<li>
-							<a class="hnf-plugin-ssb" href="https://simplesocialbuttons.com?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
-								<?php esc_html_e( 'Simple Social Buttons', 'wp-headers-and-footers' ); ?>
-							</a>
-						</li>
-						<li>
-							<a class="hnf-plugin-ucmm" href="https://wpbrigade.com/recommend/maintenance-mode?utm_source=wp-headers-and-footers&amp;utm_medium=sidebar&amp;utm_campaign=pro-upgrade" target="_blank" title="<?php esc_html_e( 'Socialize your Website', 'wp-headers-and-footers' ); ?>">
-							<?php esc_html_e( 'Under Construction & Maintenance mode', 'wp-headers-and-footers' ); ?>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</div>
 			<?php
+			// Loaded here, not in includes(), so the sidebar class is only read on this settings page.
+			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-sidebar.php';
+			( new WPHeaderAndFooter_Sidebar() )->render();
+
 			$this->script();
 		}
 

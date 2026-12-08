@@ -4,7 +4,7 @@
  * Plugin Name: WP Headers And Footers
  * Plugin URI: https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/?utm_source=wp-headers-and-footers&utm_medium=author-uri-link
  * Description: Allows you to insert code or text in the header or footer of your WordPress site.
- * Version: 3.2.0
+ * Version: 3.2.1
  * Author: WPBrigade
  * Author URI: https://wpbrigade.com/?utm_source=wp-headers-and-footers&utm_medium=author-uri-link
  * License: GPLv3
@@ -104,7 +104,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 *
 		 * @var string $version
 		 */
-		public $version = '3.2.0';
+		public $version = '3.2.1';
 
 		/**
 		 * The single instance of the class.
@@ -371,6 +371,18 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 				wp_enqueue_style( 'wpheaderandfooter_style', plugins_url( 'asset/css/style.css', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION );
 
 				wp_enqueue_style( 'wpheaderandfooter_admin_style', plugins_url( 'asset/css/admin-style.css', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION );
+
+				// Sidebar assets go before the code editor check below, so the sidebar also works with syntax highlighting off.
+				wp_enqueue_style( 'wpheaderandfooter_sidebar', plugins_url( 'asset/css/sidebar.css', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION );
+				wp_enqueue_script( 'wpheaderandfooter_sidebar', plugins_url( 'asset/js/sidebar.js', __FILE__ ), array(), WPHEADERANDFOOTER_VERSION, true );
+				wp_localize_script(
+					'wpheaderandfooter_sidebar',
+					'hnfSidebar',
+					array(
+						'invalidEmail' => __( 'Please enter a valid email address.', 'wp-headers-and-footers' ),
+						'failed'       => __( 'Could not subscribe right now. Please try again later.', 'wp-headers-and-footers' ),
+					)
+				);
 
 				$editor_args = array( 'type' => 'text/html' );
 
