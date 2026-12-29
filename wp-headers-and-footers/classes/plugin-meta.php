@@ -7,6 +7,8 @@
  * @since 1.2.1
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if (! class_exists('WPHeaderAndFooter_Plugin_Meta')) :
 
 	/**

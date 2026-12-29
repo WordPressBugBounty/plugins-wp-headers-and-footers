@@ -1,7 +1,7 @@
 /* Header Code */
 .settings_page_wp-headers-and-footers #wpbody-content {
   position: relative;
-  padding-top: 130px;
+  padding-top: 0;
   box-sizing: border-box;
 }
 
@@ -22,9 +22,12 @@
   padding-left: 0;
   padding-right: 0;
 }
+/* Sticky header: stays pinned under the WordPress admin bar (32px; 46px up to 782px; it scrolls away up to 600px). */
 .settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
-  position: absolute;
-  top: 0;
+  position: sticky;
+  top: 32px;
+  z-index: 100;
+  margin-bottom: 33px;
   background-color: #1380d9;
   padding: 16px 110px;
   width: 100%;
@@ -205,6 +208,95 @@
   margin: 0;
   padding: 0;
 }
+/* "Settings saved" notice: shown next to the Save Changes button (moved there by script.js), not at the top. */
+.settings_page_wp-headers-and-footers #setting-error-settings_updated:not(.hnf-notice-placed):not(.hnf-notice-top) {
+  display: none;
+}
+.settings_page_wp-headers-and-footers .hnf_submit > p.submit {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.settings_page_wp-headers-and-footers .hnf_submit .notice {
+  align-items: center;
+  display: inline-flex;
+  gap: 8px;
+  margin: 0;
+  max-width: 280px;
+  padding: 8px 12px;
+  position: static;
+}
+.settings_page_wp-headers-and-footers .hnf_submit .notice p {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.1;
+}
+.settings_page_wp-headers-and-footers .hnf_submit .notice .notice-dismiss {
+  align-items: center;
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 20px;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  position: static;
+  transform: none;
+  width: 20px;
+}
+.settings_page_wp-headers-and-footers .hnf_submit .notice .notice-dismiss:before {
+  font-size: 18px;
+  height: 20px;
+  line-height: 20px;
+  width: 20px;
+}
+/* Save row: sticky to the bottom of the screen, transparent at rest. While it is stuck, a white strip
+ * with a shadow shows behind the button. Pure CSS: scroll-state queries (Chrome/Edge 133+) also reach
+ * the row's own ::before; other browsers use the .is-stuck class set by asset/js/script.js. */
+.settings_page_wp-headers-and-footers .hnf_submit,
+.settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap {
+  bottom: 0;
+  container-type: scroll-state;
+  isolation: isolate;
+  padding: 16px 0;
+  position: sticky;
+  z-index: 90;
+}
+.settings_page_wp-headers-and-footers .hnf_submit::before,
+.settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap::before {
+  background: transparent;
+  box-shadow: none;
+  content: "";
+  inset: 0;
+  position: absolute;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  z-index: -1;
+}
+.settings_page_wp-headers-and-footers .hnf_submit > p.submit,
+.settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap > .wpheaderandfooter-log-actions {
+  transition: margin-inline-start 0.2s ease;
+}
+.settings_page_wp-headers-and-footers .hnf_submit.is-stuck::before,
+.settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap.is-stuck::before {
+  background: #fff;
+  box-shadow: 0 -4px 15px rgba(92, 118, 151, 0.15);
+}
+.settings_page_wp-headers-and-footers .hnf_submit.is-stuck > p.submit,
+.settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap.is-stuck > .wpheaderandfooter-log-actions {
+  margin-inline-start: 24px;
+}
+@container scroll-state(stuck: bottom) {
+  .settings_page_wp-headers-and-footers .hnf_submit::before,
+  .settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap::before {
+    background: #fff;
+    box-shadow: 0 -4px 15px rgba(92, 118, 151, 0.15);
+  }
+  .settings_page_wp-headers-and-footers .hnf_submit > p.submit,
+  .settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap > .wpheaderandfooter-log-actions {
+    margin-inline-start: 24px;
+  }
+}
 .settings_page_wp-headers-and-footers p.submit input[type="submit"],
 .settings_page_wp-headers-and-footers .wpheaderandfooter-log-file {
   max-width: max-content;
@@ -248,20 +340,6 @@
 	border: none;
 	box-shadow: none;
 	color: #ffffff;
-}
-
-#wpheaderandfooter_diagnostic_log-header span {
-	border-bottom: 1px solid currentColor;
-	display: inline;
-	padding-bottom: 1px;
-	text-decoration: none;
-	transition: border-color 0.3s ease, color 0.3s ease;
-}
-
-#wpheaderandfooter_diagnostic_log-header:hover span,
-#wpheaderandfooter_diagnostic_log-header:focus span {
-	border-bottom-color: #000000;
-	color: #000000;
 }
 /* Sidebar column. Panel styles live in sidebar.css. */
 .settings_page_wp-headers-and-footers .wpbr-sidebar {
@@ -309,36 +387,55 @@
 
 /* Success Notification Styling */
 .settings_page_wp-headers-and-footers .notice-success {
-  padding: 4px 20px;
-  font-size: 16px;
-  line-height: 19.2px;
+  background: #ecf7ed;
+  border: 1px solid #46b450;
+  border-radius: 6px;
+  box-shadow: none;
+  color: #1e4620;
+  font-size: 13px;
   font-weight: 600;
-  border-radius: 10px;
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  line-height: 1.35;
+  padding: 4px 12px;
+}
+.settings_page_wp-headers-and-footers .notice-success p {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  margin: 8px 0;
 }
 .settings_page_wp-headers-and-footers .notice-success button {
   top: 50%;
   transform: translateY(-50%);
 }
-.settings_page_wp-headers-and-footers .notice-dismiss:before {
-  color: #2271b1;
+.settings_page_wp-headers-and-footers .notice-success .notice-dismiss:before {
+  color: #1e4620;
 }
 .settings_page_wp-headers-and-footers .log-file-spinner{
 	display: none;
 }
 .settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap {
-    margin-top: 25px;
+  margin-top: 25px;
+  padding: 16px 0;
+}
+.settings_page_wp-headers-and-footers .wpheaderandfooter-log-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .settings_page_wp-headers-and-footers .log-file-text {
-    padding: 5px;
-    display: none;
-    color: #009306;
+  display: none;
+  padding: 8px 12px;
+  border: 1px solid #46b450;
+  border-radius: 6px;
+  background: #ecf7ed;
+  color: #1e4620;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 .settings_page_wp-headers-and-footers .wpheaderandfooter-log-message{
-	margin-top: 10px;
+	display: contents;
 }
 .settings_page_wp-headers-and-footers .wpheaderandfooter-diagnostic-wrapper{
 	max-height: 480px;
@@ -392,6 +489,23 @@
 
 @media screen and (max-width: 782px) {
   .settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
+    top: 46px;
+  }
+  /* Smaller side margin for the stuck button on small screens. */
+  .settings_page_wp-headers-and-footers .hnf_submit.is-stuck > p.submit,
+  .settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap.is-stuck > .wpheaderandfooter-log-actions {
+    margin-inline-start: 0;
+  }
+  @container scroll-state(stuck: bottom) {
+    .settings_page_wp-headers-and-footers .hnf_submit > p.submit,
+    .settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap > .wpheaderandfooter-log-actions {
+      margin-inline-start: 0;
+    }
+  }
+  .settings_page_wp-headers-and-footers .hnf_submit::before, .settings_page_wp-headers-and-footers .wpheaderandfooter-log-download-wrap::before {
+    inset: 0 -15px;
+}
+  .settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
     padding: 16px 20px;
   }
   .settings_page_wp-headers-and-footers .wp-headers-and-footers {
@@ -414,7 +528,7 @@
     padding: 8px 0 10px 0;
   }
   .settings_page_wp-headers-and-footers p.submit {
-    text-align: center;
+    text-align: left;
   }
   .form-table td fieldset label[for="wpuf-wpheaderandfooter_settings[remove_all_settings]"]{
     margin-top: 0 !important;
@@ -427,8 +541,8 @@
 	}
 }
 @media screen and (max-width: 767px) {
-	.settings_page_wp-headers-and-footers #wpbody-content {
-		padding-top: 100px;
+	.settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
+		margin-bottom: 23px;
 	}
 
 	.settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
@@ -472,10 +586,19 @@
 	.settings_page_wp-headers-and-footers .wp-headers-and-footers {
 		padding: 16px;
 	}
+	.settings_page_wp-headers-and-footers p.submit input[type="submit"]{
+		font-size: 16px;
+		line-height: 24px;
+		padding: 8px 16px;
+		margin-bottom: 0;
+	}
+	.settings_page_wp-headers-and-footers .hnf_submit > p.submit{
+		gap: 5px;
+	}
 }
 @media screen and (max-width: 480px) {
-	.settings_page_wp-headers-and-footers #wpbody-content {
-		padding-top: 96px;
+	.settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
+		margin-bottom: 29px;
 	}
 
 	.settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
@@ -526,4 +649,37 @@ body .CodeMirror-wrap pre{
 .settings_page_wp-headers-and-footers .header-and-footer-setting .CodeMirror-wrap pre.CodeMirror-line-like {
 	word-break: break-all;
 	overflow-wrap: anywhere;
+}
+
+/* The admin bar scrolls away with the page on small screens. */
+@media screen and (max-width: 600px) {
+	.settings_page_wp-headers-and-footers .wp_hnf-header-wrapper {
+		top: 0;
+	}
+}
+
+/* Analytify MCP notice of another WPBrigade plugin, below the header: in line with the header and the settings,
+   24px below the header and 24px above the tabs, like the plugin's own notice. */
+.settings_page_wp-headers-and-footers #wpbody-content > .wp_hnf-header-wrapper ~ div[class*="-mcp-notice-global"] {
+	margin: 0 110px;
+	padding-top: 0;
+}
+.settings_page_wp-headers-and-footers #wpbody-content > .wp_hnf-header-wrapper + div[class*="-mcp-notice-global"] {
+	margin-top: -9px; /* The header has a 33px bottom margin. */
+}
+.settings_page_wp-headers-and-footers #wpbody-content > .wp_hnf-header-wrapper ~ div[class*="-mcp-notice-global"] ~ .wp-headers-and-footers {
+	padding-top: 24px;
+}
+@media screen and (max-width: 1024px) {
+	.settings_page_wp-headers-and-footers #wpbody-content > .wp_hnf-header-wrapper ~ div[class*="-mcp-notice-global"] {
+		margin-inline: 40px;
+	}
+}
+@media screen and (max-width: 767px) {
+	.settings_page_wp-headers-and-footers #wpbody-content > .wp_hnf-header-wrapper ~ div[class*="-mcp-notice-global"] {
+		margin-inline: 16px;
+	}
+	.settings_page_wp-headers-and-footers #wpbody-content > .wp_hnf-header-wrapper + div[class*="-mcp-notice-global"] {
+		margin-top: 0;
+	}
 }

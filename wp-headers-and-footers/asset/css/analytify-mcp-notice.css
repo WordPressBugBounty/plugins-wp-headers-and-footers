@@ -1,0 +1,535 @@
+/* Analytify MCP notice bar, on the plugin's own page and every other admin page. Loaded only when the notice shows. Colours and fonts are CSS variables set in the block below. */
+.hnf-mcp-notice-box {
+	--hnf-mcp-font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--hnf-mcp-accent: #1170C0;
+	--hnf-mcp-strong: #1170C0;
+	--hnf-mcp-badge: #1170C0;
+	--hnf-mcp-badge-weight: 700;
+	--hnf-mcp-badge-radius: 3px;
+	--hnf-mcp-tint: #E3F1FF;
+	--hnf-mcp-line: #AFD3F3;
+	--hnf-mcp-box-border: 1px solid #C4DCF2;
+	--hnf-mcp-box-radius: 4px;
+	--hnf-mcp-box-shadow: 0 1px 3px rgba(16, 24, 40, .06);
+	--hnf-mcp-field-radius: 3px;
+	--hnf-mcp-send-radius: 3px;
+	--hnf-mcp-gap: 10px;
+	--hnf-mcp-sep: 6px;
+}
+
+.hnf-mcp-notice-box * {
+	box-sizing: border-box;
+}
+
+/* Logo with the "MCP" corner badge. */
+.hnf-mcp-logo {
+	display: block;
+	flex: none;
+	height: 34px;
+	position: relative;
+	width: 34px;
+}
+
+.hnf-mcp-logo img {
+	display: block;
+	height: 34px;
+	object-fit: contain;
+	width: 34px;
+}
+
+.hnf-mcp-logo__badge {
+	background: #1D2327;
+	border: 1.5px solid #fff;
+	border-radius: 4.5px;
+	bottom: -4px;
+	color: #fff;
+	font: 700 9.5px/1 Arial, sans-serif;
+	padding: 3px 4.5px;
+	position: absolute;
+	right: -5px;
+}
+
+.hnf-mcp-apps {
+	align-items: center;
+	display: inline-flex;
+	flex: none;
+}
+
+.hnf-mcp-apps img {
+	display: block;
+	height: 25px;
+	width: 61px;
+}
+
+/* Notice. */
+.hnf-mcp-notice-box {
+	border: var(--hnf-mcp-box-border);
+	border-radius: var(--hnf-mcp-box-radius);
+	box-shadow: var(--hnf-mcp-box-shadow);
+	overflow: hidden;
+}
+
+.hnf-mcp-notice {
+	align-items: center;
+	background: var(--hnf-mcp-tint);
+	border-bottom: 2px solid var(--hnf-mcp-accent);
+	box-sizing: border-box;
+	color: #1D2327;
+	display: flex;
+	flex-wrap: nowrap;
+	font-family: var(--hnf-mcp-font);
+	font-size: 15px;
+	gap: var(--hnf-mcp-gap);
+	line-height: 1.4;
+	min-height: 56px;
+	padding: 9px 12px;
+	position: relative;
+	width: 100%;
+}
+
+.hnf-mcp-notice .hnf-mcp-logo {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--hnf-mcp-line);
+	border-radius: 8px;
+	display: flex;
+	height: 42px;
+	justify-content: center;
+	width: 42px;
+}
+
+.hnf-mcp-notice .hnf-mcp-logo__badge {
+	border-width: 1.2px;
+	border-radius: 3.5px;
+	bottom: -5px;
+	font-size: 11px;
+	padding: 3px 5px;
+	right: -6px;
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__text {
+	color: #1D2327;
+	flex: none;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	margin: 0;
+	padding: 0;
+}
+
+.hnf-mcp-notice__pill {
+	align-items: center;
+	background: var(--hnf-mcp-badge);
+	border-radius: var(--hnf-mcp-badge-radius);
+	box-sizing: border-box;
+	color: #fff;
+	display: inline-flex;
+	font-size: 10px;
+	font-weight: var(--hnf-mcp-badge-weight);
+	height: 22px;
+	justify-content: center;
+	letter-spacing: .04em;
+	line-height: 1;
+	margin-right: 8px;
+	padding: 7px 8px;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.hnf-mcp-notice__text strong {
+	color: var(--hnf-mcp-strong);
+	font-weight: 700;
+}
+
+.hnf-mcp-notice__divider {
+	background: #1D2327;
+	display: inline-block;
+	height: 16px;
+	margin: 0 var(--hnf-mcp-sep);
+	opacity: .14;
+	vertical-align: middle;
+	width: 1px;
+}
+
+.hnf-mcp-notice__field {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--hnf-mcp-line);
+	border-radius: var(--hnf-mcp-field-radius);
+	box-shadow: 0 1px 2px rgba(16, 24, 40, .06);
+	display: flex;
+	flex: 1 1 300px;
+	gap: 8px;
+	margin: 0 0 0 -4px;
+	max-width: 330px;
+	min-width: 0;
+	padding: 5px 5px 5px 14px;
+}
+
+.hnf-mcp-notice__typed {
+	color: #3C434A;
+	flex: 1;
+	font-size: 14px;
+	min-width: 0;
+	line-height: 1.3;
+	/* One line: long questions overflow on the left (ellipsis at the left) so the newest text and caret stay visible. */
+	direction: rtl;
+	overflow: hidden;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.hnf-mcp-notice__typed > * {
+	direction: ltr;
+	unicode-bidi: bidi-override;
+}
+
+.hnf-mcp-notice__caret {
+	color: var(--hnf-mcp-accent);
+	opacity: .5;
+}
+
+/* Blinks while a finished question stays on screen. */
+.hnf-mcp-notice__caret--blink {
+	animation: hnf-mcp-caret-blink 1s step-end infinite;
+}
+
+@keyframes hnf-mcp-caret-blink {
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hnf-mcp-notice__caret--blink {
+		animation: none;
+	}
+}
+
+.hnf-mcp-notice__prompt {
+	display: none;
+}
+
+.hnf-mcp-notice__send {
+	align-items: center;
+	background: var(--hnf-mcp-strong);
+	border-radius: var(--hnf-mcp-send-radius);
+	color: #fff;
+	display: flex;
+	flex: none;
+	height: 28px;
+	justify-content: center;
+	width: 28px;
+}
+
+.hnf-mcp-notice__send svg {
+	transform: rotate(-90deg);
+}
+
+.hnf-mcp-notice__apps {
+	align-items: center;
+	color: #1D2327;
+	display: flex;
+	flex: none;
+	font-size: 13px;
+	font-weight: 500;
+	gap: 8px;
+	margin: 0 14px 0 -6px;
+	white-space: nowrap;
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__link {
+	align-items: center;
+	box-shadow: none;
+	color: var(--hnf-mcp-strong);
+	display: flex;
+	flex: none;
+	font-size: 14px;
+	font-weight: 700;
+	gap: 6px;
+	margin-left: auto;
+	min-height: 36px;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	white-space: nowrap;
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__link svg {
+	transition: transform 0.2s ease;
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__link:hover {
+	color: var(--hnf-mcp-strong);
+	text-decoration: none;
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__link:hover svg {
+	transform: translateX(2px);
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__link:focus {
+	box-shadow: none;
+	color: var(--hnf-mcp-strong);
+	outline: 3px solid currentColor;
+	outline-offset: 2px;
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__dismiss {
+	align-items: center;
+	border-radius: 18px;
+	box-shadow: none;
+	color: #3C434A;
+	display: flex;
+	flex: none;
+	font-family: Arial, sans-serif; /* The × glyph sits off-centre in the UI font. */
+	font-size: 22px;
+	height: 36px;
+	justify-content: center;
+	line-height: 1;
+	text-decoration: none;
+	width: 36px;
+}
+
+/* Hover as on LoginPress's notification close: a light fade, no background circle. */
+.hnf-mcp-notice .hnf-mcp-notice__dismiss:hover {
+	opacity: .8;
+}
+
+.hnf-mcp-notice .hnf-mcp-notice__dismiss:focus {
+	box-shadow: none;
+	outline: 2px solid var(--hnf-mcp-strong);
+	outline-offset: 0;
+}
+
+/* 1280px and narrower (design board at 1024px): the bar wraps; field, apps and link move to a second row. */
+@media screen and (max-width: 1280px) and (min-width: 783px) {
+	.hnf-mcp-notice {
+		flex-wrap: wrap;
+		gap: 10px 14px;
+	}
+
+	.hnf-mcp-notice__field {
+		flex: 1 1 180px;
+		margin: 0;
+		max-width: 560px;
+		order: 2;
+	}
+
+	.hnf-mcp-notice__apps,
+	.hnf-mcp-notice .hnf-mcp-notice__link {
+		order: 2;
+	}
+
+	.hnf-mcp-notice .hnf-mcp-notice__dismiss {
+		margin-left: auto;
+		order: 1;
+	}
+
+	/* Line break: starts the second row; the negative margin cancels its extra row gap. */
+	.hnf-mcp-notice::after {
+		content: "";
+		flex-basis: 100%;
+		height: 0;
+		margin-top: -10px;
+		order: 1;
+	}
+}
+
+@media screen and (max-width: 960px) and (min-width: 783px) {
+	.hnf-mcp-notice {
+		flex-wrap: wrap;
+	}
+
+	.hnf-mcp-notice .hnf-mcp-notice__text {
+		flex: 1 1 200px;
+		min-width: 0;
+	}
+
+	.hnf-mcp-notice__apps-text {
+		display: none;
+	}
+
+	.hnf-mcp-notice__apps {
+		margin: 0;
+	}
+}
+
+/* Mobile layout (WordPress mobile admin breakpoint). */
+@media screen and (max-width: 782px) {
+	.hnf-mcp-notice-box {
+		border: 1px solid var(--hnf-mcp-line);
+		border-radius: 4px;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice {
+		align-items: center;
+		border-bottom: 0;
+		column-gap: 14px;
+		display: grid;
+		grid-template-areas: "logo text" "field field" "apps link";
+		grid-template-columns: 60px minmax(0, 1fr);
+		padding: 14px;
+		row-gap: 14px;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-logo {
+		grid-area: logo;
+		height: 60px;
+		width: 60px;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-logo img {
+		height: 46px;
+		width: 46px;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-logo__badge {
+		font-size: 10px;
+		padding: 3px 4.5px;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__text {
+		align-items: flex-start;
+		display: flex;
+		flex-direction: column;
+		font-size: 14px;
+		gap: 8px;
+		grid-area: text;
+		line-height: 1.3;
+		min-width: 0;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__pill {
+		font-size: 9px;
+		height: 19px;
+		margin: 0;
+		padding: .8px 8px 0 calc(8px + .04em);
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__text strong {
+		font-size: 15px;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__divider {
+		display: none;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__field {
+		display: flex;
+		grid-area: field;
+		height: 50px;
+		margin: 0;
+		max-width: none;
+		order: 0;
+		width: 100%;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__send {
+		height: 38px;
+		width: 38px;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__apps {
+		display: flex;
+		gap: 3px;
+		grid-area: apps;
+		justify-self: start;
+		margin: 0;
+		order: 0;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__apps-text {
+		display: inline;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-apps img {
+		height: 24px;
+		width: 59px;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__link {
+		grid-area: link;
+		justify-self: end;
+		margin: -10px 0;
+		min-height: 44px;
+		order: 0;
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__dismiss {
+		font-size: 24px;
+		height: 44px;
+		position: absolute;
+		right: 6px;
+		top: 8px;
+		width: 44px;
+	}
+}
+
+/* Below 360px the AI apps and the link no longer fit side by side: the link moves to its own row. */
+@media screen and (max-width: 359.98px) {
+	.hnf-mcp-notice-box .hnf-mcp-notice {
+		grid-template-areas: "logo text" "field field" "apps apps" "link link";
+	}
+
+	.hnf-mcp-notice-box .hnf-mcp-notice .hnf-mcp-notice__link {
+		justify-self: start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hnf-mcp-notice a {
+		transition: none;
+	}
+}
+
+/* Settings page placement: 24px below the plugin header, 24px above the tabs (the .wrap padding would leave 83px). */
+.settings_page_wp-headers-and-footers .wp-headers-and-footers > .hnf-mcp-notice-box {
+	margin: -59px 0 24px;
+}
+
+@media screen and (max-width: 1024px) {
+	.settings_page_wp-headers-and-footers .wp-headers-and-footers > .hnf-mcp-notice-box {
+		margin-top: -25px;
+	}
+}
+
+/* Every other admin page: printed at the top of the page, above the Screen Options tabs (in_admin_header). */
+.hnf-mcp-notice-global {
+	margin: 20px 20px 10px 2px;
+}
+
+@media screen and (max-width: 782px) {
+	.hnf-mcp-notice-global {
+		margin: 16px 10px 10px 0;
+	}
+}
+
+/* Up to 600px the admin bar scrolls away and #wpbody clears it with a 46px padding: clear it here instead.
+   Padding, not margin: a top margin would collapse into the page and push the admin bar down too. */
+@media screen and (max-width: 600px) {
+	.hnf-mcp-notice-global {
+		margin-top: 0;
+		padding-top: 62px;
+	}
+
+	.hnf-mcp-notice-global ~ #wpbody {
+		padding-top: 0;
+	}
+}
+
+/* Printed in admin_notices (inside #wpbody-content): clear the floated Screen Options tabs. */
+#wpbody-content > .hnf-mcp-notice-global {
+	clear: both;
+	margin-top: 0;
+	padding-top: 10px; /* Not a margin: next to the floated tabs it would be absorbed. */
+}

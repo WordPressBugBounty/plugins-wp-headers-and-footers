@@ -6,6 +6,8 @@
  * @package WP Headers and Footers
  */
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Delete plugin options when "Remove Settings on Uninstall" is enabled.
  *
@@ -14,6 +16,9 @@
  */
 $settings = get_option( 'wpheaderandfooter_settings' );
 global $wpdb;
+
+// Remove the per-user Analytify MCP notice dismissal (user meta is network wide).
+delete_metadata( 'user', 0, 'wpheaderandfooter_mcp_notice_dismissed', '', true );
 
 // If not a multi-site.
 if ( ! is_multisite() ) {

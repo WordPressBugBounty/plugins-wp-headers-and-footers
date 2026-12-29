@@ -6,6 +6,8 @@
  * @package WP Headers and Footers
  */
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Returns the plugin & system information.
  *
@@ -213,10 +215,12 @@ if ( ! class_exists( 'WPHeadersAndFooters_Diagnostics_Log' ) ) {
 		 */
 		private function wp_headers_and_footers_get_download_ui_html() {
 			$html  = '<div class="wpheaderandfooter-log-download-wrap">';
+			$html .= '<div class="wpheaderandfooter-log-actions">';
 			$html .= '<input type="button" class="button wpheaderandfooter-log-file" value="' . esc_attr__( 'Download Log File', 'wp-headers-and-footers' ) . '"/>';
 			$html .= '<div class="wpheaderandfooter-log-message">';
 			$html .= '<span class="log-file-spinner"><img src="' . esc_url( admin_url( 'images/wpspin_light.gif' ) ) . '" alt="" /></span>';
 			$html .= '<span class="log-file-text">' . esc_html__( 'WP Headers and Footers Log File Downloaded Successfully!', 'wp-headers-and-footers' ) . '</span>';
+			$html .= '</div>';
 			$html .= '</div>';
 			$html .= '</div>';
 

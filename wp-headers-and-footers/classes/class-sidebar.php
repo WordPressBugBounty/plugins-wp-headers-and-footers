@@ -1,8 +1,9 @@
 <?php
 /**
- * Settings page sidebar (Compact Stack): Analytify MCP, recommended plugins, newsletter, Spread the Word.
+ * Settings page sidebar (Compact Stack): Analytify MCP card, recommended plugins, newsletter, Spread the Word.
  *
- * Content lives in the get_*() methods below; render() only lays it out.
+ * The Analytify MCP card comes from WPHeaderAndFooter_Analytify_MCP (classes/class-analytify-mcp.php).
+ * Other content lives in the get_*() methods below; render() only lays it out.
  * Panels are native <details>, so they open and close without JavaScript.
  * asset/js/sidebar.js only remembers open panels and sends the newsletter form.
  *
@@ -26,24 +27,6 @@ if ( ! class_exists( 'WPHeaderAndFooter_Sidebar' ) ) :
 		 * WordPress.org slug, used for review, support and share links.
 		 */
 		const SLUG = 'wp-headers-and-footers';
-
-		/**
-		 * The product promoted in the first panel.
-		 *
-		 * @return array
-		 */
-		public function get_lead_product() {
-			return array(
-				'id'          => 'mcp',
-				'icon'        => 'analytify_icon.svg',
-				'badge'       => 'MCP',
-				'name'        => __( 'Analytify MCP', 'wp-headers-and-footers' ),
-				'description' => __( 'Ask GA4 questions in Claude or ChatGPT.', 'wp-headers-and-footers' ),
-				'price'       => __( 'Pro plan: $8.25/mo billed yearly', 'wp-headers-and-footers' ),
-				'cta'         => __( 'Try Analytify MCP', 'wp-headers-and-footers' ),
-				'url'         => 'https://analytify.io/mcp/mcp-pricing/',
-			);
-		}
 
 		/**
 		 * Recommended plugins, in display order.
@@ -241,24 +224,11 @@ if ( ! class_exists( 'WPHeaderAndFooter_Sidebar' ) ) :
 				return;
 			}
 
-			$lead        = $this->get_lead_product();
 			$recommended = $this->get_recommended_products();
 			?>
 			<aside class="wpbr-sidebar hnf-sidebar" aria-label="<?php esc_attr_e( 'More from WPBrigade', 'wp-headers-and-footers' ); ?>">
 				<?php
-				$this->open_panel( 'mcp', __( 'New: Analytify MCP', 'wp-headers-and-footers' ), true );
-				?>
-				<div class="hnf-sidebar__lead">
-					<?php $this->product_icon( $lead ); ?>
-					<div class="hnf-sidebar__product-copy">
-						<strong class="hnf-sidebar__product-name"><?php echo esc_html( $lead['name'] ); ?></strong>
-						<p class="hnf-sidebar__text"><?php echo esc_html( $lead['description'] ); ?></p>
-					</div>
-				</div>
-				<p class="hnf-sidebar__price"><?php echo esc_html( $lead['price'] ); ?></p>
-				<a class="hnf-sidebar__button" href="<?php echo esc_url( $this->with_utm( $lead['url'], $lead['id'] ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $lead['cta'] ); ?></a>
-				<?php
-				$this->close_panel();
+				WPHeaderAndFooter_Analytify_MCP::render_sidebar_card();
 
 				if ( ! empty( $recommended ) ) {
 					$this->open_panel( 'plugins', __( 'Recommended Plugins', 'wp-headers-and-footers' ), true );

@@ -4,12 +4,13 @@
  * Plugin Name: WP Headers And Footers
  * Plugin URI: https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/?utm_source=wp-headers-and-footers&utm_medium=author-uri-link
  * Description: Allows you to insert code or text in the header or footer of your WordPress site.
- * Version: 3.2.1
+ * Version: 3.3.0
  * Author: WPBrigade
  * Author URI: https://wpbrigade.com/?utm_source=wp-headers-and-footers&utm_medium=author-uri-link
  * License: GPLv3
  * License URI: http://www.gnu.org/licenses/gpl-3.0.html
- * Requires PHP: 7.0.0
+ * Requires at least: 5.0
+ * Requires PHP: 7.0
  * Text Domain: wp-headers-and-footers
  * Domain Path: /languages
  * GitHub Plugin URI: https://github.com/WPBrigade/wp-headers-and-footers
@@ -18,6 +19,8 @@
  * @category Core
  * @author WPBrigade
  */
+
+defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'whaf_wpb56690683' ) ) {
 	/**
@@ -104,7 +107,7 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 		 *
 		 * @var string $version
 		 */
-		public $version = '3.2.1';
+		public $version = '3.3.0';
 
 		/**
 		 * The single instance of the class.
@@ -171,6 +174,11 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/plugin-meta.php';
 			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-notifications.php';
 			include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-diagnostics-log.php';
+
+			if ( is_admin() ) {
+				include_once WPHEADERANDFOOTER_DIR_PATH . 'classes/class-analytify-mcp.php';
+				new WPHeaderAndFooter_Analytify_MCP();
+			}
 
 			// set the logger settings option if was not set before.
 			if ( ! get_option( 'wpheaderandfooter_basics_logger' ) ) {
@@ -384,6 +392,18 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 					)
 				);
 
+				// The script also drives the sticky Save bar fallback, so load it even when CodeMirror is disabled.
+				wp_enqueue_script( 'wpheaderandfooter_script', plugins_url( 'asset/js/script.js', __FILE__ ), array( 'jquery' ), WPHEADERANDFOOTER_VERSION, false );
+
+				// Create an array for localize.
+				$wp_headers_and_footers_localize = array(
+					'plugin_url' => plugins_url(),
+					'help_nonce' => wp_create_nonce( 'wp-headers-and-footers-log-nonce' ),
+					'settings_saved' => __( 'Settings saved successfully!', 'wp-headers-and-footers' ),
+					'dismiss'        => __( 'Dismiss this notice.', 'wp-headers-and-footers' ),
+				);
+				wp_localize_script( 'wpheaderandfooter_script', 'wpheadersandfooters_log', $wp_headers_and_footers_localize );
+
 				$editor_args = array( 'type' => 'text/html' );
 
 				if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'unfiltered_html' ) ) {
@@ -398,14 +418,6 @@ if ( ! class_exists( 'WPHeaderAndFooter' ) ) :
 					return;
 				}
 
-				wp_enqueue_script( 'wpheaderandfooter_script', plugins_url( 'asset/js/script.js', __FILE__ ), array( 'jquery' ), WPHEADERANDFOOTER_VERSION, false );
-
-				// Create an array for localize.
-				$wp_headers_and_footers_localize = array(
-					'plugin_url' => plugins_url(),
-					'help_nonce' => wp_create_nonce( 'wp-headers-and-footers-log-nonce' ),
-				);
-				wp_localize_script( 'wpheaderandfooter_script', 'wpheadersandfooters_log', $wp_headers_and_footers_localize );
 			}
 		}
 

@@ -5,6 +5,8 @@
  * @package wp-headers-and-footers
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'WPHeaderAndFooter_Settings_API' ) ) :
 	/**
 	 * Class WPHeaderAndFooter_Settings_API

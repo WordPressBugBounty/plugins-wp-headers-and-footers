@@ -126,15 +126,6 @@
 	overflow-wrap: anywhere;
 }
 
-.hnf-sidebar .hnf-sidebar__price {
-	border-block-start: 1px dashed var(--hnf-sb-line);
-	color: var(--hnf-sb-ink);
-	font-size: 13px;
-	font-weight: 600;
-	margin: 0;
-	padding-block-start: 12px;
-}
-
 .hnf-sidebar .hnf-sidebar__link {
 	align-self: flex-start;
 	color: var(--hnf-sb-primary);
@@ -188,12 +179,6 @@
 	line-height: 1;
 	padding: 3px 4px;
 	position: absolute;
-}
-
-.hnf-sidebar__lead {
-	align-items: center;
-	display: flex;
-	gap: 14px;
 }
 
 /* Buttons */

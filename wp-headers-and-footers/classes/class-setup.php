@@ -6,6 +6,8 @@
  * @package wp-headers-and-footers
  */
 
+defined( 'ABSPATH' ) || exit;
+
 if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 	/**
 	 * The WPHeaderAndFooter Settings class
@@ -80,7 +82,21 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 */
 		public function register_options_page() {
 
-			add_submenu_page( 'options-general.php', __( 'WP Headers and Footers', 'wp-headers-and-footers' ), __( 'WP Headers and Footers', 'wp-headers-and-footers' ), 'manage_options', 'wp-headers-and-footers', array( $this, 'wp_header_and_footer_callback' ) );
+			$page_hook = add_submenu_page( 'options-general.php', __( 'WP Headers and Footers', 'wp-headers-and-footers' ), __( 'WP Headers and Footers', 'wp-headers-and-footers' ), 'manage_options', 'wp-headers-and-footers', array( $this, 'wp_header_and_footer_callback' ) );
+
+			if ( $page_hook ) {
+				add_action( 'load-' . $page_hook, array( $this, 'show_header_above_notices' ) );
+			}
+		}
+
+		/**
+		 * Print the plugin header before all other admin notices on the settings page.
+		 *
+		 * @since 3.3.1
+		 * @return void
+		 */
+		public function show_header_above_notices() {
+			add_action( 'admin_notices', array( __CLASS__, 'wp_hnf_admin_page_header' ), PHP_INT_MIN );
 		}
 
 		/**
@@ -234,10 +250,14 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 		 * @version 3.1.3
 		 */
 		public function wp_header_and_footer_callback() {
+			// Already printed above the admin notices, unless another plugin removed them.
 			self::wp_hnf_admin_page_header();
 
 			echo '<div class="wrap wp-headers-and-footers">';
 			echo '<h1 style="display:none;">' . esc_html__( 'WP Headers and Footers', 'wp-headers-and-footers' ) . '</h1>';
+			WPHeaderAndFooter_Analytify_MCP::render_notice();
+			// Core moves admin notices to just after this marker, so they stay below the Analytify MCP notice.
+			echo '<hr class="wp-header-end">';
 			$this->settings_api->show_navigation();
 			$this->settings_api->show_forms();
 
@@ -263,12 +283,19 @@ if ( ! class_exists( 'WPHeaderAndFooter_Setting' ) ) :
 
 		/**
 		 * Header HTML.
-		 * Call on Header and Footer page at dashboard.
+		 * Call on Header and Footer page at dashboard. Prints once per page.
 		 *
 		 * @since 2.1.0
 		 * @version 3.1.3
 		 */
 		public static function wp_hnf_admin_page_header() {
+			static $printed = false;
+
+			if ( $printed ) {
+				return;
+			}
+
+			$printed = true;
 			?>
 			<div class="wp_hnf-header-wrapper">
 				<div class="wp_hnf-header-container">

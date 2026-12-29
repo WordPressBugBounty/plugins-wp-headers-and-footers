@@ -1,390 +1,475 @@
-#, fuzzy
+# Copyright (C) 2026 WPBrigade
+# This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Headers and Footers\n"
-"POT-Creation-Date: 2025-04-03 13:09+0500\n"
-"PO-Revision-Date: 2021-06-01 10:54+0500\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: WP Headers And Footers 3.3.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-headers-and-footers\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.6\n"
-"X-Poedit-Basepath: ..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: wp-headers-and-footers.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
-
-#: classes/class-diagnostics-log.php:131
-msgid "Download Log File"
-msgstr ""
-
-#: classes/class-diagnostics-log.php:134
-msgid "WP Headers and Footers Log File Downloaded Successfully!"
-msgstr ""
-
-#: classes/class-notifications.php:134
-msgid "Leave A Review?"
-msgstr ""
-
-#: classes/class-notifications.php:135
-msgid ""
-"We hope you've enjoyed using Inline Headers And Footers! Would you consider "
-"leaving us a review on WordPress.org?"
-msgstr ""
-
-#: classes/class-notifications.php:137
-msgid "Sure! I'd love to!"
-msgstr ""
-
-#: classes/class-notifications.php:138
-msgid "I've already left a review"
-msgstr ""
-
-#: classes/class-notifications.php:139
-msgid "Maybe Later"
-msgstr ""
-
-#: classes/class-notifications.php:140
-msgid "Never show again"
-msgstr ""
-
-#: classes/class-settings-api.php:373
-msgid "Choose File"
-msgstr ""
-
-#: classes/class-settings-api.php:539
-msgid "Spread the Word"
-msgstr ""
-
-#: classes/class-settings-api.php:542
-msgid "Post to Twitter Now"
-msgstr ""
-
-#: classes/class-settings-api.php:543
-msgid "Share on X/Twitter"
-msgstr ""
-
-#: classes/class-settings-api.php:548
-msgid "Share with your facebook friends about this awesome plugin"
-msgstr ""
-
-#: classes/class-settings-api.php:549
-msgid "Share on Facebook"
-msgstr ""
-
-#: classes/class-settings-api.php:555
-msgid "Rate on WordPress.org"
-msgstr ""
-
-#: classes/class-settings-api.php:562
-msgid "Recommended Plugins"
-msgstr ""
-
-#: classes/class-settings-api.php:566
-msgid "Customize your login screen"
-msgstr ""
-
-#: classes/class-settings-api.php:567
-msgid "LoginPress: Login Page Customizer"
-msgstr ""
-
-#: classes/class-settings-api.php:572
-msgid "Share with your facebook friends about this awesome plugin."
-msgstr ""
-
-#: classes/class-settings-api.php:573
-msgid "Analytify: Google Analytics for WordPress "
-msgstr ""
-
-#: classes/class-settings-api.php:578 classes/class-settings-api.php:583
-msgid "Socialize your Website"
-msgstr ""
-
-#: classes/class-settings-api.php:579
-msgid "Simple Social Buttons"
-msgstr ""
-
-#: classes/class-settings-api.php:584
-msgid "Under Construction & Maintenance mode"
-msgstr ""
-
-#: classes/class-setup.php:84
-msgid "WP Headers and Footers"
-msgstr ""
-
-#: classes/class-setup.php:134
-msgid "Scripts"
-msgstr ""
-
-#: classes/class-setup.php:138
-msgid "Settings"
-msgstr ""
-
-#: classes/class-setup.php:139
-msgid "Set your priorities for each script tag."
-msgstr ""
-
-#: classes/class-setup.php:143
-msgid "Help & Troubleshooting"
-msgstr ""
-
-#: classes/class-setup.php:163
-msgid "Scripts in Header"
-msgstr ""
-
-#: classes/class-setup.php:165
-#, php-format
-msgid "These scripts will be printed in the %1$s section."
-msgstr ""
-
-#: classes/class-setup.php:170
-msgid "Scripts in Body"
-msgstr ""
-
-#: classes/class-setup.php:172 classes/class-setup.php:179
-#, php-format
-msgid "These scripts will be printed below the %1$s tag."
-msgstr ""
-
-#: classes/class-setup.php:177
-msgid "Scripts in Footer"
-msgstr ""
-
-#: classes/class-setup.php:186
-msgid "Header's Priority:"
-msgstr ""
-
-#: classes/class-setup.php:188
-#, php-format
-msgid "The priority for %1$s section. %2$sDefault is 10%3$s"
-msgstr ""
-
-#: classes/class-setup.php:196
-msgid "Body's Priority:"
-msgstr ""
-
-#: classes/class-setup.php:198 classes/class-setup.php:208
-#, php-format
-msgid "The priority for %1$s tag. %2$sDefault is 10%3$s"
-msgstr ""
-
-#: classes/class-setup.php:206
-msgid "Footer's Priority:"
-msgstr ""
-
-#: classes/class-setup.php:216
-msgid "Factory Reset:"
-msgstr ""
-
-#: classes/class-setup.php:218
-msgid ""
-"Enable to remove all scripts and reset all settings made by Insert Headers "
-"and Footers upon saving."
-msgstr ""
-
-#: classes/class-setup.php:223
-msgid "Remove Settings on Uninstall:"
-msgstr ""
-
-#: classes/class-setup.php:225
-msgid ""
-"Enable to remove all custom settings and scripts added by Insert Headers "
-"and Footers upon uninstall."
-msgstr ""
-
-#: classes/class-setup.php:244
-msgid "Insert Headers And Footers"
-msgstr ""
-
-#: classes/class-setup.php:283
-#, php-format
-msgid "Diagnostic %1$sLog%2$s"
-msgstr ""
-
-#: classes/class-setup.php:287
-msgid "Support"
-msgstr ""
-
-#: classes/plugin-meta.php:57
-msgid "Vote!"
-msgstr ""
-
-#: classes/plugin-meta.php:60
-msgid "Rate"
-msgstr ""
-
-#: classes/plugin-meta.php:84
-#, php-format
-msgid "%1$s Settings %2$s"
-msgstr ""
-
-#: classes/plugin-meta.php:94
-#, php-format
-msgid "|  %1$s Opt Out %2$s "
-msgstr ""
-
-#: classes/plugin-meta.php:99
-#, php-format
-msgid "|  %1$s Opt In %2$s "
-msgstr ""
-
-#: inc/hnf-optin-form.php:444
-msgid "Welcome to Headers and Footers"
-msgstr ""
-
-#: inc/hnf-optin-form.php:449
-#, php-format
-msgid ""
-"%1$s Hey %2$s,  %4$s If you opt-in some data about your installation of WP "
-"Headers And Footers will be sent to WPBrigade.com (This doesn't include "
-"stats)%4$s and You will receive new feature updates, security notifications "
-"etc %5$sNo Spam, I promise.%6$s %4$s%4$s Help us %7$sImprove Headers and "
-"Footers%8$s %4$s %4$s "
-msgstr ""
-
-#: inc/hnf-optin-form.php:450
-msgid "Allow and Continue  "
-msgstr ""
-
-#: inc/hnf-optin-form.php:451
-msgid "Skip This Step"
-msgstr ""
-
-#: inc/hnf-optin-form.php:454
-msgid "Your Website Overview"
-msgstr ""
-
-#: inc/hnf-optin-form.php:455
-msgid ""
-"Your Site URL, WordPress & PHP version, plugins & themes. This data lets us "
-"make sure this plugin always stays compatible with the most popular plugins "
-"and themes."
-msgstr ""
-
-#: inc/hnf-optin-form.php:457
-msgid "Your Profile Overview"
-msgstr ""
-
-#: inc/hnf-optin-form.php:458
-msgid "Your name and email address."
-msgstr ""
-
-#: inc/hnf-optin-form.php:460
-msgid "Admin Notices"
-msgstr ""
-
-#: inc/hnf-optin-form.php:461
-msgid "Updates, Announcement, Marketing. No Spam, I promise."
-msgstr ""
-
-#: inc/hnf-optin-form.php:463
-msgid "Plugin Actions"
-msgstr ""
-
-#: inc/hnf-optin-form.php:464
-msgid ""
-"Active, Deactive, Uninstallation and How you use this plugin's features and "
-"settings. This is limited to usage data. It does not include any of your "
-"sensitive headerandfooter data, such as traffic. This data helps us learn "
-"which features are most popular, so we can improve the plugin further."
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:108
-msgid "Quick feedback about "
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:111
-msgid "If you have a moment, please let us know why you are deactivating:"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:116
-msgid "I only needed the plugin for a short period"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:123
-msgid "I found a better plugin"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:127
-msgid "Kindly tell us the name of plugin"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:128
-msgid "What's the plugin's name?"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:134
-msgid "The plugin broke my site"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:141
-msgid "The plugin suddenly stopped working"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:148
-msgid "I no longer need the plugin"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:155
-msgid "It's a temporary deactivation. I'm just debugging an issue."
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:162
-msgid "Other"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:166
-msgid "Kindly tell us the reason so we can improve."
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:167
-msgid "Would you like to share what's other reason?"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:175
-msgid "Anonymous feedback"
-msgstr ""
-
-#: lib/wpb-sdk/views/wpb-sdk-deactivate-form.php:182
-msgid "Cancel"
-msgstr ""
-
-#: wp-headers-and-footers.php:170
-msgid "Activate"
-msgstr ""
-
-#: wp-headers-and-footers.php:205
-msgid "Sorry, you are not allowed to edit this item."
-msgstr ""
-
-#. Plugin Name of the plugin/theme
+"POT-Creation-Date: 2026-12-29T13:44:46+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
+"X-Domain: wp-headers-and-footers\n"
+
+#. Plugin Name of the plugin
+#: wp-headers-and-footers.php
 msgid "WP Headers And Footers"
 msgstr ""
 
-#. Plugin URI of the plugin/theme
-msgid ""
-"https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/?"
-"utm_source=?utm_source=wp-headers-and-footers&utm_medium=author-uri-link"
+#. Plugin URI of the plugin
+#: wp-headers-and-footers.php
+msgid "https://www.WPBrigade.com/wordpress/plugins/wp-headers-and-footers/?utm_source=wp-headers-and-footers&utm_medium=author-uri-link"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"Allows you to insert code or text in the header or footer of your WordPress "
-"site."
+#. Description of the plugin
+#: wp-headers-and-footers.php
+msgid "Allows you to insert code or text in the header or footer of your WordPress site."
 msgstr ""
 
-#. Author of the plugin/theme
+#. Author of the plugin
+#: wp-headers-and-footers.php
+#: classes/class-setup.php:303
 msgid "WPBrigade"
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid ""
-"https://wpbrigade.com/?utm_source=wp-headers-and-footers&utm_medium=author-"
-"uri-link"
+#. Author URI of the plugin
+#: wp-headers-and-footers.php
+msgid "https://wpbrigade.com/?utm_source=wp-headers-and-footers&utm_medium=author-uri-link"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:105
+msgid "Which pages lost traffic this week?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:106
+msgid "Which pages lost traffic?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:107
+msgid "Example: 3 pages dropped, mostly from Google organic. Biggest fall is on your pricing page."
+msgstr ""
+
+#: classes/class-analytify-mcp.php:110
+msgid "Where do my buyers come from?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:111
+msgid "Where do buyers come from?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:112
+msgid "Example: Organic search brings the most purchases, followed by email."
+msgstr ""
+
+#: classes/class-analytify-mcp.php:115
+msgid "Which posts gained the most views?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:116
+msgid "Top posts this week?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:117
+msgid "Example: Your top post this month more than doubled its views."
+msgstr ""
+
+#: classes/class-analytify-mcp.php:120
+msgid "How did my site do in the last 7 days?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:121
+msgid "How is my site doing?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:122
+msgid "Example: Visits are up, most new readers came from Google, and mobile grew fastest."
+msgstr ""
+
+#: classes/class-analytify-mcp.php:285
+#: classes/class-analytify-mcp.php:332
+#: classes/class-sidebar.php:48
+msgid "Analytify"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:309
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:333
+#: classes/class-analytify-mcp.php:377
+msgid "New"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:335
+msgid "Ask your Google Analytics anything, in plain English."
+msgstr ""
+
+#: classes/class-analytify-mcp.php:347
+msgid "Analytify MCP is answering"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:352
+msgid "Claude, ChatGPT and other AI apps"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:353
+msgid "Works with top AI apps · No install"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:355
+msgid "See What You Can Ask"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:356
+msgid "Pro from $8.25/mo, billed yearly"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:374
+msgid "Analytify MCP announcement"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:377
+msgid "Analytify MCP"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:377
+msgid "Just Ask Your Google Analytics:"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:387
+msgid "Example question: Which pages lost traffic this week?"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:389
+msgid "Works with Claude, ChatGPT and other AI apps"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:390
+msgid "In Your AI App"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:392
+msgid "See How It Works"
+msgstr ""
+
+#: classes/class-analytify-mcp.php:393
+msgid "Dismiss Analytify MCP notice"
+msgstr ""
+
+#: classes/class-diagnostics-log.php:219
+msgid "Download Log File"
+msgstr ""
+
+#: classes/class-diagnostics-log.php:222
+msgid "WP Headers and Footers Log File Downloaded Successfully!"
+msgstr ""
+
+#: classes/class-notifications.php:135
+msgid "Leave A Review?"
+msgstr ""
+
+#: classes/class-notifications.php:136
+msgid "We hope you've enjoyed using Inline Headers And Footers! Would you consider leaving us a review on WordPress.org?"
+msgstr ""
+
+#: classes/class-notifications.php:138
+msgid "Sure! I'd love to!"
+msgstr ""
+
+#: classes/class-notifications.php:139
+msgid "I've already left a review"
+msgstr ""
+
+#: classes/class-notifications.php:140
+msgid "Maybe Later"
+msgstr ""
+
+#: classes/class-notifications.php:141
+msgid "Never show again"
+msgstr ""
+
+#: classes/class-settings-api.php:362
+msgid "You need the unfiltered_html capability to edit scripts on this site."
+msgstr ""
+
+#: classes/class-settings-api.php:416
+msgid "Choose File"
+msgstr ""
+
+#: classes/class-settings-api.php:496
+msgid "Your scripts were not saved. You need the unfiltered_html capability to add or change scripts on this site."
+msgstr ""
+
+#: classes/class-setup.php:85
+#: classes/class-setup.php:257
+msgid "WP Headers and Footers"
+msgstr ""
+
+#: classes/class-setup.php:149
+msgid "Scripts"
+msgstr ""
+
+#: classes/class-setup.php:153
+msgid "Settings"
+msgstr ""
+
+#: classes/class-setup.php:154
+msgid "Set your priorities for each script tag."
+msgstr ""
+
+#: classes/class-setup.php:158
+msgid "Help & Troubleshooting"
+msgstr ""
+
+#: classes/class-setup.php:177
+msgid "Scripts in Header"
+msgstr ""
+
+#. Translators: The header textarea description
+#: classes/class-setup.php:179
+msgid "These scripts will be printed in the %1$s section."
+msgstr ""
+
+#: classes/class-setup.php:184
+msgid "Scripts in Body"
+msgstr ""
+
+#. Translators: The body textarea description
+#: classes/class-setup.php:186
+msgid "These scripts will be printed below the %1$s tag."
+msgstr ""
+
+#: classes/class-setup.php:191
+msgid "Scripts in Footer"
+msgstr ""
+
+#. Translators: The footer textarea description
+#: classes/class-setup.php:193
+msgid "These scripts will be printed just before the closing %1$s tag."
+msgstr ""
+
+#: classes/class-setup.php:200
+msgid "Header's Priority:"
+msgstr ""
+
+#. Translators: The header textarea description
+#: classes/class-setup.php:202
+msgid "The priority for %1$s section. %2$sDefault is 10%3$s"
+msgstr ""
+
+#: classes/class-setup.php:210
+msgid "Body's Priority:"
+msgstr ""
+
+#. Translators: The body textarea description
+#: classes/class-setup.php:212
+msgid "The priority for %1$s tag. %2$sDefault is 10%3$s"
+msgstr ""
+
+#: classes/class-setup.php:220
+msgid "Footer's Priority:"
+msgstr ""
+
+#. Translators: The footer textarea description
+#: classes/class-setup.php:222
+msgid "The priority for the footer scripts printed before %1$s. %2$sDefault is 10%3$s"
+msgstr ""
+
+#: classes/class-setup.php:230
+msgid "Factory Reset:"
+msgstr ""
+
+#. Translators: The footer textarea description
+#: classes/class-setup.php:232
+msgid "Enable to remove all scripts and reset all settings made by WP Headers and Footers upon saving."
+msgstr ""
+
+#: classes/class-setup.php:237
+msgid "Remove Settings on Uninstall:"
+msgstr ""
+
+#. Translators: The footer textarea description
+#: classes/class-setup.php:239
+msgid "Enable to remove all custom settings and scripts added by WP Headers and Footers upon uninstall."
+msgstr ""
+
+#. Translators: Diagnostic
+#: classes/class-setup.php:309
+msgid "Diagnostic %1$sLog%2$s"
+msgstr ""
+
+#: classes/class-setup.php:313
+msgid "Support"
+msgstr ""
+
+#: classes/class-sidebar.php:49
+msgid "Analytify Pro"
+msgstr ""
+
+#: classes/class-sidebar.php:50
+msgid "Google Analytics stats inside your WordPress dashboard."
+msgstr ""
+
+#: classes/class-sidebar.php:51
+msgid "Get Analytify"
+msgstr ""
+
+#: classes/class-sidebar.php:52
+msgid "Get Analytify Pro"
+msgstr ""
+
+#: classes/class-sidebar.php:61
+msgid "LoginPress"
+msgstr ""
+
+#: classes/class-sidebar.php:62
+msgid "LoginPress Pro"
+msgstr ""
+
+#: classes/class-sidebar.php:63
+msgid "Brand your login page and protect it from attacks."
+msgstr ""
+
+#: classes/class-sidebar.php:64
+msgid "Get LoginPress"
+msgstr ""
+
+#: classes/class-sidebar.php:65
+msgid "Get LoginPress Pro"
+msgstr ""
+
+#: classes/class-sidebar.php:74
+msgid "Simple Social Buttons"
+msgstr ""
+
+#: classes/class-sidebar.php:75
+msgid "Simple Social Buttons Pro"
+msgstr ""
+
+#: classes/class-sidebar.php:76
+msgid "Fast, clean share buttons that match your theme."
+msgstr ""
+
+#: classes/class-sidebar.php:77
+msgid "Get Simple Social Buttons"
+msgstr ""
+
+#: classes/class-sidebar.php:78
+msgid "Get Simple Social Buttons Pro"
+msgstr ""
+
+#: classes/class-sidebar.php:86
+msgid "Under Construction"
+msgstr ""
+
+#: classes/class-sidebar.php:87
+msgid "Show a Coming Soon or Maintenance Mode page while you work."
+msgstr ""
+
+#: classes/class-sidebar.php:88
+msgid "Get Under Construction"
+msgstr ""
+
+#: classes/class-sidebar.php:108
+msgid "Share on Facebook"
+msgstr ""
+
+#: classes/class-sidebar.php:114
+msgid "Share on X"
+msgstr ""
+
+#: classes/class-sidebar.php:117
+msgid "Insert header and footer code, JS and CSS without touching theme files"
+msgstr ""
+
+#: classes/class-sidebar.php:126
+msgid "Share on LinkedIn"
+msgstr ""
+
+#: classes/class-sidebar.php:229
+msgid "More from WPBrigade"
+msgstr ""
+
+#: classes/class-sidebar.php:234
+msgid "Recommended Plugins"
+msgstr ""
+
+#: classes/class-sidebar.php:252
+msgid "Newsletter"
+msgstr ""
+
+#: classes/class-sidebar.php:256
+msgid "Spread the Word"
+msgstr ""
+
+#: classes/class-sidebar.php:320
+msgid "WordPress guides and plugin updates, about once a month."
+msgstr ""
+
+#: classes/class-sidebar.php:321
+msgid "Email"
+msgstr ""
+
+#: classes/class-sidebar.php:323
+msgid "Name (optional)"
+msgstr ""
+
+#: classes/class-sidebar.php:326
+msgid "Your email and name go to WPBrigade, via Mailchimp."
+msgstr ""
+
+#: classes/class-sidebar.php:327
+msgid "Privacy policy"
+msgstr ""
+
+#: classes/class-sidebar.php:329
+msgid "Subscribe"
+msgstr ""
+
+#: classes/class-sidebar.php:332
+msgid "Dismiss message"
+msgstr ""
+
+#: classes/class-sidebar.php:347
+msgid "Is WP Headers and Footers working well for you?"
+msgstr ""
+
+#: classes/class-sidebar.php:348
+msgid "Rate on WordPress.org"
+msgstr ""
+
+#. translators: %d: number of stars, 1 to 5
+#: classes/class-sidebar.php:356
+msgid "%d out of 5 stars"
+msgstr ""
+
+#: classes/plugin-meta.php:58
+msgid "Vote!"
+msgstr ""
+
+#: classes/plugin-meta.php:61
+msgid "Rate"
+msgstr ""
+
+#: wp-headers-and-footers.php:261
+msgid "Activate"
+msgstr ""
+
+#: wp-headers-and-footers.php:390
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: wp-headers-and-footers.php:391
+msgid "Could not subscribe right now. Please try again later."
+msgstr ""
+
+#: wp-headers-and-footers.php:402
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: wp-headers-and-footers.php:403
+msgid "Dismiss this notice."
 msgstr ""

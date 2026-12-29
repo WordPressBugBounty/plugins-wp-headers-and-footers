@@ -6,7 +6,7 @@ Tags: header, footer, Google Analytics, custom css, Facebook Pixel
 Requires at least: 5.0
 Requires PHP: 7.0
 Tested up to: 7.2
-Stable tag: 3.2.1
+Stable tag: 3.3.0
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -76,6 +76,15 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 1. Add Footer Scripts in Settings Panel.
 
 == Changelog ==
+
+= 3.3.0 – 2026-12-30 =
+* Bugfix: Download Log File and the Save Changes bar now work when syntax highlighting is turned off in the user profile.
+* Security: Plugin files now exit when accessed directly.
+* Enhancement: Settings now save without a page reload, keeping your scroll position.
+* Enhancement: Plugin header, Save Changes and Download Log File buttons now stay visible while you scroll.
+* Enhancement: Updated the settings saved and log download messages.
+* Enhancement: Plugin header now declares the minimum WordPress (5.0) and PHP (7.0) versions.
+* Tweak: Introduced Analytify MCP.
 
 = 3.2.1 – 2026-12-08 =
 * New: Redesigned settings sidebar with Analytify MCP, recommended plugins, newsletter and share links.
@@ -203,6 +212,9 @@ You can insert code in Header, Body and Footer areas of any WordPress site.
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 3.3.0 =
+* Faster settings saving, sticky save bar and security hardening. Update recommended.
 
 = 3.2.1 =
 * New settings sidebar and WordPress 7.2 compatibility. Update recommended.
